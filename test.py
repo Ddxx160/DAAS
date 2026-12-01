@@ -376,7 +376,7 @@ if __name__ == '__main__':
     # Domain-adaptation setting
     parser.add_argument("--quantile", type=float, default=0.0001, help="quantile ratio for nearest-neighbor aggregation")
     
-    parser.add_argument("--seed", type=int, default=42, help="random seed")
+    parser.add_argument("--seed", type=int, default=41, help="random seed")
     args = parser.parse_args()
 
     setup_seed(args.seed)

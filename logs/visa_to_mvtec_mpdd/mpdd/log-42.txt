@@ -1,0 +1,32 @@
+26-01-23 15:00:35.365 - INFO: data_path: ./data/mpdd
+26-01-23 15:00:35.365 - INFO: save_path: ./results/MTAS-train-visa-test-mpdd_with_postvcp-0.01-0.4/zero_shot/
+26-01-23 15:00:35.366 - INFO: checkpoint_path: ./exps/visa_with_postvcp-0.01-0.4/epoch_10.pth
+26-01-23 15:00:35.366 - INFO: config_path: ./open_clip/model_configs/ViT-L-14-336.json 
+26-01-23 15:00:35.366 - INFO: dataset: mpdd
+26-01-23 15:00:35.366 - INFO: model: ViT-L-14-336
+26-01-23 15:00:35.367 - INFO: pretrained: openai
+26-01-23 15:00:35.367 - INFO: features_list: [6, 12, 18, 24]
+26-01-23 15:00:35.367 - INFO: image_size: 518
+26-01-23 15:00:35.367 - INFO: mode: zero_shot
+26-01-23 15:00:35.367 - INFO: seed: 42
+26-01-23 15:06:35.407 - INFO: 
+| defects            |   auroc_px |     f1_px |     ap_px |
+|:-------------------|-----------:|----------:|----------:|
+| good               |    95.6545 | 99.8626   | 98.7972   |
+| hole               |    98.3741 |  2.20536  |  2.02777  |
+| scratch            |    96.5943 | 22.9736   | 12.7778   |
+| mismatch           |    92.9516 | 12.7985   |  8.21869  |
+| bent               |    91.7708 |  2.88255  |  3.11842  |
+| defective painting |    93.6464 |  0.053362 |  0       |
+| rust               |    91.1896 | 32.729    |  0.002312 |
+| flattening         |    98.4831 | 61.2283   | 21.3643   |
+26-01-23 15:06:35.410 - INFO: 
+| objects       |   auroc_px |   f1_px |   ap_px |
+|:--------------|-----------:|--------:|--------:|
+| bracket_black |       97.1 |    40.1 |    39.8 |
+| bracket_brown |       91.4 |    35   |    34.7 |
+| bracket_white |       96.2 |    38   |    35.2 |
+| connector     |       95.5 |    57.1 |    62.1 |
+| metal_plate   |       93.7 |    33.2 |    59.4 |
+| tubes         |       98.5 |    60.5 |    80.6 |
+| mean          |       95.4 |    44   |    52   |

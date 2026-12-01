@@ -1,0 +1,54 @@
+26-11-24 19:42:07.336 - INFO: data_path: /root/autodl-tmp/mvtec
+26-11-24 19:42:07.336 - INFO: save_path: /root/autodl-tmp/DAAS_residual_ablation/runs/mpdd_to_mvtec_visa_full_r0.05_alpha0.4_LHwpLo9h/seed_41/results/mvtec
+26-11-24 19:42:07.336 - INFO: checkpoint_path: /root/autodl-tmp/DAAS_residual_ablation/runs/mpdd_to_mvtec_visa_full_r0.05_alpha0.4_LHwpLo9h/seed_41/weights/epoch_10.pth
+26-11-24 19:42:07.336 - INFO: config_path: /root/autodl-tmp/DAAS_residual_ablation/open_clip/model_configs/ViT-L-14-336.json
+26-11-24 19:42:07.336 - INFO: dataset: mvtec
+26-11-24 19:42:07.336 - INFO: model: ViT-L-14-336
+26-11-24 19:42:07.337 - INFO: pretrained: openai
+26-11-24 19:42:07.337 - INFO: features_list: [6, 12, 18, 24]
+26-11-24 19:42:07.337 - INFO: image_size: 518
+26-11-24 19:42:07.337 - INFO: mode: zero_shot
+26-11-24 19:42:07.337 - INFO: seed: 41
+26-11-24 20:39:16.664 - INFO: 
+| defects        |   auroc_px |     f1_px |     ap_px |
+|:---------------|-----------:|----------:|----------:|
+| good           |    88.0667 | 99.0953   | 98.2468   |
+| broken         |    93.7661 | 21.1779   |  3.33408  |
+| contamination  |    94.607  |  6.82642  | 10.5273   |
+| bent           |    84.27   |  2.45179  |  0.322257 |
+| misplaced      |    78.8276 |  7.02874  |  0.013997 |
+| combined       |    86.7907 |  8.58634  |  1.79134  |
+| cut            |    85.1277 |  5.84888  |  2.22623  |
+| missing        |    38.6112 |  0.741073 |  0.667638 |
+| poke           |    91.7469 |  9.1431   |  0        |
+| crack          |    88.5682 |  4.39987  |  0        |
+| faulty imprint |    93.8741 |  9.40179  | 12.7682   |
+| scratch        |    95.2604 | 25.8477   | 27.4816   |
+| squeeze        |    90.8699 |  2.98614  |  0        |
+| color          |    93.6926 |  5.48946  |  1.85826  |
+| hole           |    92.7868 |  5.54869  |  0        |
+| thread         |    90.959  |  3.96555  |  0.003319 |
+| glue           |    89.4312 |  4.11674  |  0        |
+| damaged        |    89.4783 | 13.0022   |  0.702159 |
+| fabric         |    90.9637 |  6.77245  |  0        |
+| liquid         |    89.8207 | 22.0244   |  2.66439  |
+| rough          |    81.9178 |  5.83902  |  0.538158 |
+26-11-24 20:39:16.667 - INFO: 
+| objects    |   auroc_px |   f1_px |   ap_px |
+|:-----------|-----------:|--------:|--------:|
+| bottle     |       88   |    35.1 |    51.7 |
+| cable      |       69.9 |    14.2 |    15.3 |
+| capsule    |       94.9 |    24.1 |    30.9 |
+| carpet     |       96.5 |    19.8 |    25.7 |
+| grid       |       91.5 |    18.8 |    20.2 |
+| hazelnut   |       93.3 |    27   |    26.3 |
+| leather    |       98.6 |    20   |    22.4 |
+| metal_nut  |       78.3 |    24.5 |    26.8 |
+| pill       |       94.5 |    13.5 |    17.2 |
+| screw      |       97.9 |    32.9 |    32.1 |
+| tile       |       79.4 |    17   |    25.6 |
+| toothbrush |       91.4 |    50.4 |    56.8 |
+| transistor |       70.5 |    19.9 |    24.4 |
+| wood       |       93.2 |    22   |    29.3 |
+| zipper     |       92.2 |    15.6 |    18.8 |
+| mean       |       88.7 |    23.6 |    28.2 |

@@ -56,19 +56,18 @@ class FocalLoss(nn.Module):
         if self.smooth:
             one_hot_key = torch.clamp(
                 one_hot_key,
-                self.smooth / max(num_class - 1, 1),
+                self.smooth / (num_class - 1),
                 1.0 - self.smooth,
             )
 
-        prob = logit.clamp_min(self.smooth)
-        pt = (one_hot_key * prob).sum(1).clamp_min(self.smooth)
+        pt = (one_hot_key * logit).sum(1) + self.smooth
         logpt = pt.log()
         alpha = alpha[idx].squeeze()
         loss = -alpha * torch.pow(1 - pt, self.gamma) * logpt
 
         if self.size_average:
             return loss.mean()
-        return loss.sum()
+        return loss
 
     def _build_alpha(self, num_class: int, device: torch.device) -> torch.Tensor:
         alpha = self.alpha

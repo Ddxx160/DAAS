@@ -1,0 +1,49 @@
+26-11-24 20:39:32.673 - INFO: data_path: /root/autodl-tmp/visa
+26-11-24 20:39:32.673 - INFO: save_path: /root/autodl-tmp/DAAS_residual_ablation/runs/mpdd_to_mvtec_visa_full_r0.05_alpha0.4_LHwpLo9h/seed_41/results/visa
+26-11-24 20:39:32.673 - INFO: checkpoint_path: /root/autodl-tmp/DAAS_residual_ablation/runs/mpdd_to_mvtec_visa_full_r0.05_alpha0.4_LHwpLo9h/seed_41/weights/epoch_10.pth
+26-11-24 20:39:32.673 - INFO: config_path: /root/autodl-tmp/DAAS_residual_ablation/open_clip/model_configs/ViT-L-14-336.json
+26-11-24 20:39:32.673 - INFO: dataset: visa
+26-11-24 20:39:32.673 - INFO: model: ViT-L-14-336
+26-11-24 20:39:32.673 - INFO: pretrained: openai
+26-11-24 20:39:32.673 - INFO: features_list: [6, 12, 18, 24]
+26-11-24 20:39:32.673 - INFO: image_size: 518
+26-11-24 20:39:32.673 - INFO: mode: zero_shot
+26-11-24 20:39:32.673 - INFO: seed: 41
+26-11-24 21:39:45.418 - INFO: 
+| defects     |   auroc_px |     f1_px |     ap_px |
+|:------------|-----------:|----------:|----------:|
+| normal      |    90.8641 | 99.9373   | 99.6552   |
+| damage      |    96.4349 |  1.12453  |  1.73428  |
+| weird wick  |    70.0403 |  0.027207 |  0        |
+| partical    |    99.4729 |  1.71209  |  0.882353 |
+| melded      |    96.8382 |  3.96327  |  0        |
+| spot        |    96.5987 |  1.78964  |  4.58076  |
+| extra       |    80.2966 |  0.728181 |  0.554556 |
+| missing     |    83.4043 |  4.19832  |  0.126054 |
+| bubble      |    90.5295 |  0.434972 |  1.81391  |
+| scratch     |    96.5915 |  6.75691  |  7.35153  |
+| breakage    |    97.9264 |  9.38453  |  0        |
+| burnt       |    96.8359 |  4.57008  |  9.45435  |
+| stuck       |    91.4091 | 11.4471   |  0        |
+| hole        |    99.2157 |  1.69594  |  0        |
+| crack       |    94.6015 |  0.003773 |  0        |
+| chip        |    97.5854 |  0.46636  |  0        |
+| melt        |    95.1953 |  1.72555  |  0.97687  |
+| bent        |    82.2061 |  2.28886  |  2.4596   |
+| wrong place |    93.9766 |  0.096528 |  0        |
+26-11-24 21:39:45.420 - INFO: 
+| objects    |   auroc_px |   f1_px |   ap_px |
+|:-----------|-----------:|--------:|--------:|
+| candle     |       92.1 |    12.7 |    13.8 |
+| capsules   |       90.5 |    50.9 |    50.2 |
+| cashew     |       93.2 |    14.5 |    19.9 |
+| chewinggum |       97.4 |    29.9 |    32.7 |
+| fryum      |       94.3 |    21.8 |    21.9 |
+| macaroni1  |       97.1 |    22.4 |    20.3 |
+| macaroni2  |       97.6 |    17.7 |    16.9 |
+| pcb1       |       81.3 |    21.3 |    22.2 |
+| pcb2       |       88.3 |    20.9 |    22   |
+| pcb3       |       89.8 |    24.5 |    24.8 |
+| pcb4       |       89.2 |    14.9 |    14.7 |
+| pipe_fryum |       98   |    24.3 |    25.9 |
+| mean       |       92.4 |    23   |    23.8 |

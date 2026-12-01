@@ -6,6 +6,7 @@ import cv2
 import json
 import torch
 import random
+import re
 import logging
 import argparse
 import numpy as np
@@ -348,18 +349,19 @@ def test(args):
 
             results['anomaly_maps'].append(anomaly_map)
 
-            # Visualization
-            path = items['img_path']
-            cls = path[0].split('/')[-2]
-            filename = path[0].split('/')[-1]
-            vis = cv2.cvtColor(cv2.resize(cv2.imread(path[0]), (img_size, img_size)), cv2.COLOR_BGR2RGB)  # RGB
-            mask = normalize(anomaly_map[0])
-            vis = apply_ad_scoremap(vis, mask)
-            vis = cv2.cvtColor(vis, cv2.COLOR_RGB2BGR)  # BGR
-            save_vis = os.path.join(save_path, 'imgs', cls_name[0], cls)
-            if not os.path.exists(save_vis):
-                os.makedirs(save_vis)
-            cv2.imwrite(os.path.join(save_vis, filename), vis)
+            # Visualization is disabled, as in the original evaluation script.
+            # The multi-class anomaly map has shape (C, H, W).
+            # path = items['img_path']
+            # cls = path[0].split('/')[-2]
+            # filename = path[0].split('/')[-1]
+            # vis = cv2.cvtColor(cv2.resize(cv2.imread(path[0]), (img_size, img_size)), cv2.COLOR_BGR2RGB)  # RGB
+            # mask = normalize(anomaly_map[0])
+            # vis = apply_ad_scoremap(vis, mask)
+            # vis = cv2.cvtColor(vis, cv2.COLOR_RGB2BGR)  # BGR
+            # save_vis = os.path.join(save_path, 'imgs', cls_name[0], cls)
+            # if not os.path.exists(save_vis):
+            #     os.makedirs(save_vis)
+            # cv2.imwrite(os.path.join(save_vis, filename), vis)
 
     # Metrics
     table_ls = []
@@ -458,7 +460,7 @@ if __name__ == '__main__':
     parser.add_argument("--mode", type=str, default="zero_shot", help="zero shot or few shot")
     # Few-shot setting
     parser.add_argument("--k_shot", type=int, default=4, help="e.g., 10-shot, 5-shot, 1-shot")
-    parser.add_argument("--seed", type=int, default=42, help="random seed")
+    parser.add_argument("--seed", type=int, default=41, help="random seed")
     args = parser.parse_args()
 
     setup_seed(args.seed)
