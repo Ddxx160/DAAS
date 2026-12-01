@@ -6,16 +6,18 @@ import json
 import logging
 import os
 import random
-import re
 
 import numpy as np
 import torch
 import torch.nn.functional as F
 import torchvision.transforms as transforms
+from torchvision.transforms import InterpolationMode
 from tqdm import tqdm
 
 import open_clip
-from dataset import MPDDDataset, MVTecDataset, RealIADDataset_v2, VisaDatasetV2
+from dataset import (
+    MPDDDataset, MVTecDataset, RealIADDataset_v2, VisaDatasetV2, prepare_training_masks,
+)
 from loss import BinaryDiceLoss, FocalLoss
 from model import LinearLayer, PostVCP
 from prompts.new_prompt_ensemble_mpdd import (
@@ -81,6 +83,7 @@ def train(args):
     console_handler = logging.StreamHandler()
     console_handler.setFormatter(formatter)
     logger.addHandler(console_handler)
+    logger.info('training_protocol: pixelwise_mosaic_labels_v1')
     for arg in vars(args):
         logger.info(f'{arg}: {getattr(args, arg)}')
 
@@ -90,16 +93,17 @@ def train(args):
         transforms.ToTensor(),
     ])
 
+    class_target_transform = transforms.Compose([
+        transforms.Resize((image_size, image_size), interpolation=InterpolationMode.NEAREST),
+        transforms.CenterCrop(image_size),
+        transforms.PILToTensor(),
+        transforms.Lambda(lambda mask: mask.squeeze(0).long()),
+    ])
+
     assert args.dataset in ['mvtec', 'visa', 'mpdd', 'real_iad']
     if args.dataset == 'mvtec':
-        train_data = MVTecDataset(
-            root=args.train_data_path,
-            transform=preprocess,
-            target_transform=transform,
-            aug_rate=args.aug_rate,
-        )
         gt_defect = {
-            "good": 0, "bent": 1, "bent_lead": 1, "bent_wire": 1, "manipulated_front": 1,
+            "good": 0, "bent": 1, "bent_lead": 1, "bent_wire": 1, "manipulated_front": 8,
             "broken": 2, "broken_large": 2, "broken_small": 2, "broken_teeth": 2,
             "color": 3, "combined": 4, "contamination": 5, "metal_contamination": 5,
             "crack": 6, "cut": 7, "cut_inner_insulation": 7, "cut_lead": 7,
@@ -112,6 +116,14 @@ def train(args):
             "cable_swap": 19, "flip": 19, "fold": 19, "split_teeth": 19, "damaged_case": 20,
             "defective": 20, "gray_stroke": 20, "pill_type": 20,
         }
+        train_data = MVTecDataset(
+            root=args.train_data_path,
+            transform=preprocess,
+            target_transform=transform,
+            aug_rate=args.aug_rate,
+            class_mapping=gt_defect,
+            class_target_transform=class_target_transform,
+        )
     elif args.dataset == 'visa':
         train_data = VisaDatasetV2(root=args.train_data_path, transform=preprocess, target_transform=transform)
         gt_defect = {
@@ -121,17 +133,19 @@ def train(args):
             'spot': 15, 'extra': 16, 'chip': 17, 'missing': 18,
         }
     elif args.dataset == 'mpdd':
-        train_data = MPDDDataset(
-            root=args.train_data_path,
-            transform=preprocess,
-            target_transform=transform,
-            aug_rate=args.aug_rate,
-        )
         gt_defect = {
             "good": 0, 'hole': 1, 'scratches': 2, 'bend_and_parts_mismatch': 3,
             'parts_mismatch': 4, 'defective_painting': 5, 'major_rust': 6,
             'total_rust': 6, 'flattening': 7,
         }
+        train_data = MPDDDataset(
+            root=args.train_data_path,
+            transform=preprocess,
+            target_transform=transform,
+            aug_rate=args.aug_rate,
+            class_mapping=gt_defect,
+            class_target_transform=class_target_transform,
+        )
     elif args.dataset == 'real_iad':
         train_data = RealIADDataset_v2(
             root=args.train_data_path,
@@ -181,17 +195,8 @@ def train(args):
         loss_list = []
         for items in tqdm(train_dataloader):
             image = items['img'].to(device)
-            paths = items['img_path']
             cls_name = items['cls_name']
-
-            if args.dataset == 'mvtec' or args.dataset == 'mpdd':
-                cls_id = []
-                for path in paths:
-                    match = re.search(r'\/([^\/]+)\/[^\/]*$', path)
-                    cls_id.append(int(gt_defect[str(match.group(1))]))
-            elif args.dataset == 'visa':
-                defect_cls = items['defect_cls']
-                cls_id = [gt_defect[name] for name in defect_cls]
+            gt, gt_b = prepare_training_masks(items, gt_defect, device)
 
             with torch.amp.autocast('cuda'):
                 with torch.no_grad():
@@ -224,13 +229,6 @@ def train(args):
                     anomaly_map = torch.softmax(anomaly_map, dim=1)
                     anomaly_maps.append(anomaly_map)
 
-            gt = items['img_mask'].to(device)
-            gt_b = gt.clone()
-            for i in range(gt.size(0)):
-                gt[i][gt[i] > 0.5], gt[i][gt[i] <= 0.5] = cls_id[i], 0
-                gt_b[i][gt_b[i] > 0.5], gt_b[i][gt_b[i] <= 0.5] = 1, 0
-            gt = gt.long()
-
             loss = 0
             for anomaly_map in anomaly_maps:
                 loss += loss_focal(anomaly_map, gt)
@@ -249,7 +247,9 @@ def train(args):
                 'trainable_linearlayer': linear_layer.state_dict(),
                 'post_vcp': post_vcp.state_dict(),
                 'epoch': epoch,
-                'loss': np.mean(loss_list),
+                'training_protocol': 'pixelwise_mosaic_labels_v1',
+                'args': vars(args).copy(),
+                'loss': float(np.mean(loss_list)),
             }, ckp_path)
 
 
