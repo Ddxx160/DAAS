@@ -44,7 +44,7 @@ data/
 
 For VisA multi-type anomaly segmentation, please use the extended VisA annotations with per-defect masks: <https://huggingface.co/datasets/zhKingg/VisA_Extended/>.
 
-Datasets, checkpoints, experiment logs, and generated visualizations are not included in this source release. Please place them locally and specify their paths through command-line arguments.
+Datasets, checkpoints, and generated visualizations are not included in this source release. Please place them locally and specify their paths through command-line arguments.
 
 ## Training
 
