@@ -1,0 +1,32 @@
+26-11-24 12:13:02.885 - INFO: data_path: /root/autodl-tmp/mpdd
+26-11-24 12:13:02.885 - INFO: save_path: /root/autodl-tmp/DAAS_residual_ablation/runs/mvtec_to_visa_mpdd_full_r0.005_alpha0.4_ZMK3ZBk3/seed_41/results/mpdd
+26-11-24 12:13:02.885 - INFO: checkpoint_path: /root/autodl-tmp/DAAS_residual_ablation/runs/mvtec_to_visa_mpdd_full_r0.005_alpha0.4_ZMK3ZBk3/seed_41/weights/epoch_10.pth
+26-11-24 12:13:02.885 - INFO: config_path: /root/autodl-tmp/DAAS_residual_ablation/open_clip/model_configs/ViT-L-14-336.json
+26-11-24 12:13:02.885 - INFO: dataset: mpdd
+26-11-24 12:13:02.885 - INFO: model: ViT-L-14-336
+26-11-24 12:13:02.885 - INFO: pretrained: openai
+26-11-24 12:13:02.885 - INFO: features_list: [6, 12, 18, 24]
+26-11-24 12:13:02.885 - INFO: image_size: 518
+26-11-24 12:13:02.885 - INFO: mode: zero_shot
+26-11-24 12:13:02.885 - INFO: seed: 41
+26-11-24 12:21:00.503 - INFO: 
+| defects            |   auroc_px |    f1_px |    ap_px |
+|:-------------------|-----------:|---------:|---------:|
+| good               |    93.3327 | 99.5036  | 98.3513  |
+| hole               |    98.7391 |  1.66146 |  4.21292 |
+| scratch            |    91.2689 | 28.5026  | 20.1756  |
+| mismatch           |    92.6904 |  7.84427 |  9.44843 |
+| bent               |    92.0165 |  9.51341 | 17.1289  |
+| defective painting |    98.9448 |  1.27847 |  1.30059 |
+| rust               |    89.0299 | 28.8115  |  5.3412  |
+| flattening         |    99.1274 | 72.3298  | 68.3413  |
+26-11-24 12:21:00.505 - INFO: 
+| objects       |   auroc_px |   f1_px |   ap_px |
+|:--------------|-----------:|--------:|--------:|
+| bracket_black |       91   |    36.6 |    36.3 |
+| bracket_brown |       92.9 |    39.1 |    36.8 |
+| bracket_white |       98.4 |    34.6 |    38.2 |
+| connector     |       91.9 |    57.8 |    57.4 |
+| metal_plate   |       89.4 |    50.3 |    63.6 |
+| tubes         |       99.1 |    84   |    86.2 |
+| mean          |       93.8 |    50.4 |    53.1 |

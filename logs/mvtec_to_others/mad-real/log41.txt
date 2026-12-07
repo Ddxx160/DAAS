@@ -1,0 +1,31 @@
+26-11-29 10:54:00.029 - INFO: data_path: /root/autodl-tmp/MAD-Real
+26-11-29 10:54:00.030 - INFO: save_path: /root/autodl-tmp/DAAS_residual_ablation/runs/mvtec_to_mad_mtass_zsad_r0.005_alpha0.4_Psgf05hW/seed_41/mtas_mad_real
+26-11-29 10:54:00.030 - INFO: checkpoint_path: /root/autodl-tmp/DAAS_residual_ablation/runs/mvtec_to_visa_mpdd_full_r0.005_alpha0.4_ZMK3ZBk3/seed_41/weights/epoch_10.pth
+26-11-29 10:54:00.030 - INFO: config_path: /root/autodl-tmp/DAAS_residual_ablation/open_clip/model_configs/ViT-L-14-336.json
+26-11-29 10:54:00.030 - INFO: dataset: mad_real
+26-11-29 10:54:00.030 - INFO: model: ViT-L-14-336
+26-11-29 10:54:00.030 - INFO: pretrained: openai
+26-11-29 10:54:00.030 - INFO: features_list: [6, 12, 18, 24]
+26-11-29 10:54:00.030 - INFO: image_size: 518
+26-11-29 10:54:00.030 - INFO: mode: zero_shot
+26-11-29 10:54:00.030 - INFO: seed: 41
+26-11-29 10:57:23.281 - INFO: 
+| defects   |   auroc_px |    f1_px |    ap_px |
+|:----------|-----------:|---------:|---------:|
+| good      |    90.024  | 99.9014  | 98.8535  |
+| Missing   |    83.6483 |  3.12606 |  4.82876 |
+| Stains    |    99.5875 | 32.7623  | 17.8914  |
+26-11-29 10:57:23.283 - INFO: 
+| objects   |   auroc_px |   f1_px |   ap_px |
+|:----------|-----------:|--------:|--------:|
+| Parrot    |       72.1 |    49.5 |    50.4 |
+| Puppy     |       99.9 |    58.6 |    78.8 |
+| Pig       |       94.7 |    53.6 |    52.3 |
+| Whale     |       99.3 |    58.6 |    61.8 |
+| Bird      |       87   |    54.9 |    53.3 |
+| Bear      |       99.7 |    53.9 |    57.9 |
+| Scorpion  |       74.8 |    50.3 |    51.3 |
+| Turtle    |       99.5 |    63.1 |    67   |
+| Unicorn   |       89.7 |    50.3 |    50.7 |
+| Elephant  |       83.6 |    51.7 |    50.8 |
+| mean      |       90   |    54.5 |    57.4 |

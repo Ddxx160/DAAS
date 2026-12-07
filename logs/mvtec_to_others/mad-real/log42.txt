@@ -1,0 +1,31 @@
+26-01-25 14:29:40.077 - INFO: data_path: ./data/mad_real
+26-01-25 14:29:40.078 - INFO: save_path: ./results/MTAS-train-mvtec-test-mad_real_with_postvcp-0.005-0.4/zero_shot/
+26-01-25 14:29:40.078 - INFO: checkpoint_path: ./exps/train-on-mvtec_with_postvcp-0.005-0.4/epoch_10.pth
+26-01-25 14:29:40.079 - INFO: config_path: ./open_clip/model_configs/ViT-L-14-336.json 
+26-01-25 14:29:40.079 - INFO: dataset: mad_real
+26-01-25 14:29:40.079 - INFO: model: ViT-L-14-336
+26-01-25 14:29:40.079 - INFO: pretrained: openai
+26-01-25 14:29:40.080 - INFO: features_list: [6, 12, 18, 24]
+26-01-25 14:29:40.080 - INFO: image_size: 518
+26-01-25 14:29:40.080 - INFO: mode: zero_shot
+26-01-25 14:29:40.080 - INFO: seed: 42
+26-01-25 14:32:59.213 - INFO: 
+| defects   |   auroc_px |    f1_px |    ap_px |
+|:----------|-----------:|---------:|---------:|
+| good      |    89.8285 | 99.9017  | 98.9009  |
+| Missing   |    83.5325 |  2.87379 |  4.70445 |
+| Stains    |    99.2727 | 26.7949  | 18.5379  |
+26-01-25 14:32:59.218 - INFO: 
+| objects   |   auroc_px |   f1_px |   ap_px |
+|:----------|-----------:|--------:|--------:|
+| Parrot    |       68.6 |    49.3 |    50.3 |
+| Puppy     |       99.8 |    61.1 |    77.1 |
+| Pig       |       93.1 |    52.5 |    51.9 |
+| Whale     |       98.8 |    57.9 |    56.3 |
+| Bird      |       88.3 |    54.4 |    52.4 |
+| Bear      |       99.5 |    54.8 |    60   |
+| Scorpion  |       76.6 |    50.2 |    51.5 |
+| Turtle    |       98.9 |    62   |    60.2 |
+| Unicorn   |       90.1 |    51.9 |    50.9 |
+| Elephant  |       84.5 |    51.6 |    51.1 |
+| mean      |       89.8 |    54.6 |    56.2 |

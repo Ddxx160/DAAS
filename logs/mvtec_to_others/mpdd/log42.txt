@@ -1,0 +1,32 @@
+26-02-14 12:02:15.860 - INFO: data_path: ./data/mpdd
+26-02-14 12:02:15.862 - INFO: save_path: ./results/MTAS-train-mvtec-test-mpdd_with_postvcp-0.005-0.4/zero_shot/
+26-02-14 12:02:15.862 - INFO: checkpoint_path: ./exps/train-on-mvtec_with_postvcp-0.005-0.4/epoch_10.pth
+26-02-14 12:02:15.863 - INFO: config_path: ./open_clip/model_configs/ViT-L-14-336.json 
+26-02-14 12:02:15.863 - INFO: dataset: mpdd
+26-02-14 12:02:15.864 - INFO: model: ViT-L-14-336
+26-02-14 12:02:15.864 - INFO: pretrained: openai
+26-02-14 12:02:15.865 - INFO: features_list: [6, 12, 18, 24]
+26-02-14 12:02:15.865 - INFO: image_size: 518
+26-02-14 12:02:15.866 - INFO: mode: zero_shot
+26-02-14 12:02:15.866 - INFO: seed: 42
+26-02-14 12:08:27.147 - INFO: 
+| defects            |   auroc_px |     f1_px |    ap_px |
+|:-------------------|-----------:|----------:|---------:|
+| good               |    93.8839 | 99.7938   | 98.8247  |
+| hole               |    97.9628 |  1.55009  |  5.93389 |
+| scratch            |    94.4325 | 34.5989   | 24.6488  |
+| mismatch           |    91.9328 | 10.1914   | 15.5777  |
+| bent               |    90.2374 |  3.29228  |  4.46471 |
+| defective painting |    92.9445 |  0.223336 |  1.64799 |
+| rust               |    89.4871 | 28.4921   |  1.75367 |
+| flattening         |    98.9707 | 67.5368   | 58.3744  |
+26-02-14 12:08:27.161 - INFO: 
+| objects       |   auroc_px |   f1_px |   ap_px |
+|:--------------|-----------:|--------:|--------:|
+| bracket_black |       92.7 |    43.8 |    38.5 |
+| bracket_brown |       91.4 |    35.7 |    34.8 |
+| bracket_white |       96.2 |    39.2 |    40   |
+| connector     |       91.2 |    63.8 |    59.6 |
+| metal_plate   |       93   |    42.8 |    65.9 |
+| tubes         |       99   |    79.1 |    83.8 |
+| mean          |       93.9 |    50.7 |    53.7 |

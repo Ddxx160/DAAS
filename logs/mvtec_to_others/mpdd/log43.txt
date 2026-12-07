@@ -1,0 +1,34 @@
+26-12-07 10:03:47.528 - INFO: data_path: /root/autodl-tmp/mpdd
+26-12-07 10:03:47.529 - INFO: save_path: /root/autodl-tmp/DAAS_residual_ablation/runs/mtas_mpdd_r0.005_alpha0.4_seed43_1qgfroDH
+26-12-07 10:03:47.529 - INFO: checkpoint_path: /root/autodl-tmp/DAAS_residual_ablation/runs/mvtec_to_visa_mpdd_full_r0.005_alpha0.4_ZMK3ZBk3/seed_43/weights/epoch_10.pth
+26-12-07 10:03:47.529 - INFO: config_path: /root/autodl-tmp/DAAS_residual_ablation/open_clip/model_configs/ViT-L-14-336.json
+26-12-07 10:03:47.529 - INFO: dataset: mpdd
+26-12-07 10:03:47.529 - INFO: model: ViT-L-14-336
+26-12-07 10:03:47.529 - INFO: pretrained: openai
+26-12-07 10:03:47.529 - INFO: features_list: [6, 12, 18, 24]
+26-12-07 10:03:47.529 - INFO: image_size: 518
+26-12-07 10:03:47.529 - INFO: mode: zero_shot
+26-12-07 10:03:47.529 - INFO: seed: 43
+26-12-07 10:03:47.529 - INFO: product: None
+26-12-07 10:03:47.529 - INFO: fast_pixel_metrics: False
+26-12-07 10:10:39.330 - INFO: 
+| defects            |   auroc_px |     f1_px |    ap_px |
+|:-------------------|-----------:|----------:|---------:|
+| good               |    94.4882 | 99.795    | 98.7396  |
+| hole               |    98.3611 |  1.85418  |  6.18715 |
+| scratch            |    95.6268 | 34.4906   | 25.3314  |
+| mismatch           |    91.8356 |  8.91746  | 13.0505  |
+| bent               |    90.3949 |  3.40956  |  4.05623 |
+| defective painting |    88.1    |  0.449763 |  1.56037 |
+| rust               |    89.7012 | 30.4193   |  3.16797 |
+| flattening         |    99.0285 | 69.0257   | 65.408   |
+26-12-07 10:10:39.332 - INFO: 
+| objects       |   auroc_px |   f1_px |   ap_px |
+|:--------------|-----------:|--------:|--------:|
+| bracket_black |       94.9 |    43.4 |    38.8 |
+| bracket_brown |       91.4 |    35.5 |    34.8 |
+| bracket_white |       94.8 |    36.9 |    40   |
+| connector     |       91   |    61.2 |    58.3 |
+| metal_plate   |       93.2 |    46.7 |    66.2 |
+| tubes         |       99   |    82.6 |    84.5 |
+| mean          |       94.1 |    51   |    53.8 |

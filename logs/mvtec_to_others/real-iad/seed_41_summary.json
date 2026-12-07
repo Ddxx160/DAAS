@@ -1,0 +1,160 @@
+{
+  "seed": 41,
+  "products": {
+    "audiojack": {
+      "pixel_auroc_pct": 82.92568286514562,
+      "pixel_f1_pct": 20.16826665700597,
+      "pixel_ap_pct": 20.445499225375492
+    },
+    "bottle_cap": {
+      "pixel_auroc_pct": 96.25571833702288,
+      "pixel_f1_pct": 22.73830869126797,
+      "pixel_ap_pct": 26.42977886046073
+    },
+    "button_battery": {
+      "pixel_auroc_pct": 93.38221581860357,
+      "pixel_f1_pct": 21.82717291999215,
+      "pixel_ap_pct": 21.12114987792618
+    },
+    "end_cap": {
+      "pixel_auroc_pct": 91.5854543723348,
+      "pixel_f1_pct": 20.5921793293438,
+      "pixel_ap_pct": 20.582681521217996
+    },
+    "eraser": {
+      "pixel_auroc_pct": 92.72099805807625,
+      "pixel_f1_pct": 34.08375572535308,
+      "pixel_ap_pct": 37.906676257458166
+    },
+    "fire_hood": {
+      "pixel_auroc_pct": 91.50131402747397,
+      "pixel_f1_pct": 21.50650825148942,
+      "pixel_ap_pct": 21.613050757587438
+    },
+    "mint": {
+      "pixel_auroc_pct": 88.68052454556366,
+      "pixel_f1_pct": 28.964298777808757,
+      "pixel_ap_pct": 27.753651994207345
+    },
+    "mounts": {
+      "pixel_auroc_pct": 95.6998919526629,
+      "pixel_f1_pct": 38.82334549167316,
+      "pixel_ap_pct": 35.34331452880917
+    },
+    "pcb": {
+      "pixel_auroc_pct": 88.63119509434098,
+      "pixel_f1_pct": 19.757062976736258,
+      "pixel_ap_pct": 20.175948221274865
+    },
+    "phone_battery": {
+      "pixel_auroc_pct": 96.15694322425915,
+      "pixel_f1_pct": 29.13961458133653,
+      "pixel_ap_pct": 22.376596432264225
+    },
+    "plastic_nut": {
+      "pixel_auroc_pct": 91.30485199770757,
+      "pixel_f1_pct": 20.43216939655404,
+      "pixel_ap_pct": 20.391824482312636
+    },
+    "plastic_plug": {
+      "pixel_auroc_pct": 96.42687933518938,
+      "pixel_f1_pct": 27.782432687276227,
+      "pixel_ap_pct": 27.10310606842059
+    },
+    "porcelain_doll": {
+      "pixel_auroc_pct": 97.48396648946014,
+      "pixel_f1_pct": 37.40057098942267,
+      "pixel_ap_pct": 38.64807476194391
+    },
+    "regulator": {
+      "pixel_auroc_pct": 72.82267785624711,
+      "pixel_f1_pct": 33.05794302732628,
+      "pixel_ap_pct": 33.35004282335953
+    },
+    "rolled_strip_base": {
+      "pixel_auroc_pct": 97.2760044332633,
+      "pixel_f1_pct": 29.420294186812225,
+      "pixel_ap_pct": 29.659058527687378
+    },
+    "sim_card_set": {
+      "pixel_auroc_pct": 98.90380786724901,
+      "pixel_f1_pct": 39.98321836896172,
+      "pixel_ap_pct": 39.39976775794704
+    },
+    "switch": {
+      "pixel_auroc_pct": 85.53532810794178,
+      "pixel_f1_pct": 25.764411692370114,
+      "pixel_ap_pct": 25.583997614054322
+    },
+    "tape": {
+      "pixel_auroc_pct": 95.2371617013885,
+      "pixel_f1_pct": 34.35884196955794,
+      "pixel_ap_pct": 29.89060975672173
+    },
+    "terminalblock": {
+      "pixel_auroc_pct": 95.29731173560396,
+      "pixel_f1_pct": 26.733171610643797,
+      "pixel_ap_pct": 27.945157278544425
+    },
+    "toothbrush": {
+      "pixel_auroc_pct": 96.52869743495474,
+      "pixel_f1_pct": 37.27345417191983,
+      "pixel_ap_pct": 32.561612315722186
+    },
+    "toy": {
+      "pixel_auroc_pct": 73.00233249397557,
+      "pixel_f1_pct": 26.328959109755957,
+      "pixel_ap_pct": 22.705569817603394
+    },
+    "toy_brick": {
+      "pixel_auroc_pct": 86.585935066183,
+      "pixel_f1_pct": 22.526478263705503,
+      "pixel_ap_pct": 23.0916878879897
+    },
+    "transistor1": {
+      "pixel_auroc_pct": 79.19363354923526,
+      "pixel_f1_pct": 29.322686862708174,
+      "pixel_ap_pct": 26.773726233847782
+    },
+    "u_block": {
+      "pixel_auroc_pct": 86.24261984656144,
+      "pixel_f1_pct": 23.474659267168473,
+      "pixel_ap_pct": 22.007882161814315
+    },
+    "usb": {
+      "pixel_auroc_pct": 91.90370194809458,
+      "pixel_f1_pct": 20.5042252332209,
+      "pixel_ap_pct": 20.261424473982146
+    },
+    "usb_adaptor": {
+      "pixel_auroc_pct": 91.1081100645612,
+      "pixel_f1_pct": 24.613828060818193,
+      "pixel_ap_pct": 21.724083444639014
+    },
+    "vcpill": {
+      "pixel_auroc_pct": 83.34882301642601,
+      "pixel_f1_pct": 30.69101723500288,
+      "pixel_ap_pct": 26.16347704068428
+    },
+    "wooden_beads": {
+      "pixel_auroc_pct": 90.59018514816499,
+      "pixel_f1_pct": 28.370431362668825,
+      "pixel_ap_pct": 26.548935194274957
+    },
+    "woodstick": {
+      "pixel_auroc_pct": 89.5884043859392,
+      "pixel_f1_pct": 26.03766403474387,
+      "pixel_ap_pct": 25.22563753240871
+    },
+    "zipper": {
+      "pixel_auroc_pct": 93.43756281932328,
+      "pixel_f1_pct": 24.61789081500814,
+      "pixel_ap_pct": 28.30007075776313
+    }
+  },
+  "mean": {
+    "pixel_auroc_pct": 90.31193111976512,
+    "pixel_f1_pct": 27.543162058255096,
+    "pixel_ap_pct": 26.70280312027676
+  }
+}
