@@ -1,0 +1,105 @@
+Real-IAD zero-shot multi-defect evaluation | MVTec-AD epoch 10 
+Pixel-level metrics (%); Overall = unweighted mean across 30 products before rounding.
+Due to hardware limitations, the Real-IAD product categories were evaluated in separate batches for each seed. The per-product results from all batches were combined, and each Overall metric was computed by averaging the unrounded scores across all 30 products with equal weight.
+
+alpha=0.4 | r=0.005 | seed 41
+Product                AUROC (%)     F1 (%)     AP (%)
+audiojack                   70.1       20.2       20.4
+bottle_cap                  91.8       22.7       26.4
+button_battery              93.9       21.8       21.1
+end_cap                     85.0       20.6       20.6
+eraser                      85.0       34.1       37.9
+fire_hood                   85.9       21.5       21.6
+mint                        88.7       29.0       27.8
+mounts                      94.5       38.8       35.3
+pcb                         91.2       19.8       20.2
+phone_battery               97.6       29.1       22.4
+plastic_nut                 82.1       20.4       20.4
+plastic_plug                88.3       27.8       27.1
+porcelain_doll              95.9       37.4       38.6
+regulator                   71.3       33.1       33.4
+rolled_strip_base           98.4       29.4       29.7
+sim_card_set                99.4       40.0       39.4
+switch                      82.5       25.8       25.6
+tape                        93.7       34.4       29.9
+terminalblock               90.1       26.7       27.9
+toothbrush                  95.8       37.3       32.6
+toy                         70.9       26.3       22.7
+toy_brick                   84.7       22.5       23.1
+transistor1                 78.1       29.3       26.8
+u_block                     84.9       23.5       22.0
+usb                         89.1       20.5       20.3
+usb_adaptor                 93.6       24.6       21.7
+vcpill                      81.8       30.7       26.2
+wooden_beads                90.4       28.4       26.5
+woodstick                   89.4       26.0       25.2
+zipper                      82.0       24.6       28.3
+Overall (30 products)       87.5       27.5       26.7
+
+alpha=0.4 | r=0.005 | seed 42
+Product                AUROC (%)     F1 (%)     AP (%)
+audiojack                   73.5       21.6       20.9
+bottle_cap                  88.9       24.9       23.7
+button_battery              93.8       20.5       21.3
+end_cap                     87.3       21.2       21.2
+eraser                      85.5       34.6       33.0
+fire_hood                   83.4       22.5       21.4
+mint                        90.6       29.8       27.5
+mounts                      94.1       36.2       33.0
+pcb                         93.3       20.1       20.7
+phone_battery               97.9       24.7       22.8
+plastic_nut                 84.1       20.3       20.3
+plastic_plug                89.6       27.1       27.2
+porcelain_doll              97.1       35.6       36.2
+regulator                   72.3       33.2       33.3
+rolled_strip_base           95.3       30.5       29.4
+sim_card_set                97.4       34.2       36.1
+switch                      86.0       25.5       25.7
+tape                        91.5       35.8       34.3
+terminalblock               89.4       27.4       26.4
+toothbrush                  96.3       39.3       33.6
+toy                         70.9       23.0       20.9
+toy_brick                   85.4       24.1       25.9
+transistor1                 79.4       28.7       26.3
+u_block                     87.2       23.7       23.4
+usb                         90.3       21.1       20.3
+usb_adaptor                 93.4       22.9       20.6
+vcpill                      81.2       24.9       23.0
+wooden_beads                89.9       24.1       23.7
+woodstick                   87.9       23.7       22.7
+zipper                      87.4       22.0       28.5
+Overall (30 products)       88.0       26.8       26.1
+
+alpha=0.4 | r=0.005 | seed 43
+Product                AUROC (%)     F1 (%)     AP (%)
+audiojack                   73.0       21.6       21.2
+bottle_cap                  87.0       21.6       21.0
+button_battery              93.8       21.3       21.8
+end_cap                     86.9       21.4       21.7
+eraser                      85.0       31.7       30.9
+fire_hood                   83.4       21.2       21.3
+mint                        89.0       29.8       28.5
+mounts                      92.9       39.3       34.9
+pcb                         94.3       20.4       20.3
+phone_battery               97.0       23.8       22.5
+plastic_nut                 84.2       19.9       20.3
+plastic_plug                87.9       27.3       27.3
+porcelain_doll              98.0       34.7       35.0
+regulator                   72.0       33.1       33.4
+rolled_strip_base           95.4       29.8       30.0
+sim_card_set                99.4       33.5       32.9
+switch                      85.0       26.3       26.3
+tape                        90.9       34.7       34.5
+terminalblock               89.6       27.8       26.9
+toothbrush                  96.3       40.9       34.0
+toy                         70.0       21.2       20.6
+toy_brick                   84.1       23.0       25.8
+transistor1                 78.6       28.1       26.3
+u_block                     87.1       23.9       23.3
+usb                         90.0       21.0       20.3
+usb_adaptor                 93.4       22.4       21.1
+vcpill                      80.9       24.8       23.8
+wooden_beads                88.7       22.4       21.8
+woodstick                   87.3       24.5       22.3
+zipper                      87.1       21.1       25.1
+Overall (30 products)       87.6       26.4       25.8
